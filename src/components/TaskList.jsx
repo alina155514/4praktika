@@ -1,0 +1,50 @@
+import { useState, useEffect } from "react";
+
+function TaskList() {
+  const [tasks, setTasks] = useState([]);      
+  const [loading, setLoading] = useState(true); 
+  const [error, setError] = useState(null);     
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/todos?_limit=10")
+      
+      .then((response)=>{
+        if (!responce.ok){
+          throw new Error ('Ошибка сети')
+        }
+        return response.json()
+      })
+
+      .then((data)=>{
+        setTasks(data);
+        setLoading(false);
+      })
+      
+      .catch(()=>{
+        setError('Ошибка загрузки данных');
+        setLoading(false)
+      });
+  }, []); 
+
+  
+
+  if (loading) {
+    return <p className="loading">Загрузка задач...</p>;
+  }
+
+  if (error) {
+    return <p className="error">{error}</p>;
+  }
+
+  return (
+    <ul>
+        {tasks.map((task)=>(
+            <li key={task.id}>
+                {task.title} - {task.completed ? '✓' : '✗'}
+            </li>
+        ))}
+    </ul>
+  );
+}
+
+export default TaskList;
